@@ -59,6 +59,41 @@
                 </div>
             </section>
 
+<!-- AI EMAIL ANALYTICS -->
+<section class="analytics-section">
+
+    <div class="analytics-heading">
+        <h2>AI Email Analytics</h2>
+        <p>Understand your inbox with AI-powered insights.</p>
+    </div>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Email Distribution</h3>
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Priority Distribution</h3>
+            <div class="chart-container">
+                <canvas id="priorityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <h3>AI Processing Status</h3>
+            <div class="processing-stats" id="processingStats">
+                Loading processing statistics...
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
             <section class="email-section">
 
                 <div class="section-heading">
@@ -80,6 +115,38 @@
         </main>
     </div>
 
-    <script src="script.js"></script>
+<!-- EMAIL DETAILS POPUP -->
+<div id="emailModal" class="email-modal">
+
+    <div class="email-modal-content">
+
+        <button id="closeModal" class="close-modal">&times;</button>
+
+        <h2 id="detailSubject">Email Subject</h2>
+
+        <p id="detailSender"></p>
+        <p id="detailDate"></p>
+
+        <div class="detail-ai-section">
+            <h3>AI Summary</h3>
+            <p id="detailSummary"></p>
+
+            <div class="detail-labels">
+                <span id="detailCategory"></span>
+                <span id="detailPriority"></span>
+            </div>
+        </div>
+
+        <div class="detail-body-section">
+            <h3>Full Email</h3>
+            <p id="detailBody"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="chart.umd.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
