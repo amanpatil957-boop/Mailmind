@@ -71,3 +71,40 @@ def delete_email(gmail_message_id):
     )
 
     return result.deleted_count > 0
+
+def sync_gmail_emails():
+
+    from app.gmail_service import (
+        get_gmail_service,
+        fetch_recent_emails
+    )
+
+    # Connect to Gmail
+    service = get_gmail_service()
+
+    # Fetch the latest 10 inbox emails
+    fetched_emails = fetch_recent_emails(
+        service,
+        max_results=10
+    )
+
+    saved_count = 0
+    updated_count = 0
+
+    # Save each email in MongoDB
+    for email in fetched_emails:
+
+        result = save_email(email)
+
+        if result["inserted"]:
+            saved_count += 1
+        else:
+            updated_count += 1
+
+    return {
+        "success": True,
+        "fetched": len(fetched_emails),
+        "saved": saved_count,
+        "updated": updated_count,
+        "message": "Gmail synchronization completed successfully"
+    }

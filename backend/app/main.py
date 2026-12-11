@@ -9,7 +9,8 @@ from app.database import check_database_connection
 from app.email_service import (
     save_email,
     get_all_emails,
-    get_email_by_id
+    get_email_by_id,
+    sync_gmail_emails
 )
 
 
@@ -47,6 +48,22 @@ class EmailCreate(BaseModel):
     priority: str = "Medium"
     action_items: list[str] = Field(default_factory=list)
     is_unread: bool = True
+
+
+# Synchronize Gmail emails with MongoDB
+@app.post("/api/emails/sync")
+def synchronize_emails():
+    try:
+        result = sync_gmail_emails()
+        return result
+
+    except Exception as error:
+        print("Gmail synchronization error:", error)
+
+        raise HTTPException(
+            status_code=500,
+            detail="Could not synchronize Gmail emails"
+        )
 
 
 @app.get("/")
