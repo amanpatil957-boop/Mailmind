@@ -1,5 +1,6 @@
 
 import base64
+from bs4 import BeautifulSoup
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -47,20 +48,40 @@ def get_gmail_service():
 
 
 def decode_email_body(payload):
+
     mime_type = payload.get("mimeType", "")
     body_data = payload.get("body", {}).get("data")
 
+    # Extract plain text
     if mime_type == "text/plain" and body_data:
         decoded = base64.urlsafe_b64decode(body_data)
         return decoded.decode("utf-8", errors="replace")
 
-    for part in payload.get("parts", []):
+    # Extract HTML and convert it into readable text
+    if mime_type == "text/html" and body_data:
+        decoded = base64.urlsafe_b64decode(body_data)
+        html_content = decoded.decode("utf-8", errors="replace")
+
+        soup = BeautifulSoup(html_content, "html.parser")
+
+        return soup.get_text(separator=" ", strip=True)
+
+    # Check nested MIME parts
+    parts = payload.get("parts", [])
+
+    # Prefer plain text over HTML
+    for part in parts:
+        if part.get("mimeType") == "text/plain":
+            result = decode_email_body(part)
+            if result:
+                return result
+
+    for part in parts:
         result = decode_email_body(part)
         if result:
             return result
 
     return ""
-
 
 def fetch_recent_emails(service, max_results=10):
     response = service.users().messages().list(

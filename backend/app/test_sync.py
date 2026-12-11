@@ -16,21 +16,36 @@ try:
     print("Emails summarized:", result["summarized"])
     print("Summary failures:", result["summary_failed"])
 
-    print("Message:", result["message"])
+    print("\n========== AI CLASSIFICATION RESULT ==========")
+
+    print("Emails classified:", result["classified"])
+    print("Classification failures:", result["classification_failed"])
+
+    print("\n========== AI PRIORITY RESULT ==========")
+
+    print("Priorities detected:", result["priority_detected"])
+    print("Priority failures:", result["priority_failed"])
 
     emails = get_all_emails()
 
-    print("\n========== STORED AI SUMMARIES ==========")
+    print("\n========== ALL STORED AI RESULTS ==========")
 
     for email in emails:
-        print("Subject:", email.get("subject", "No subject"))
-        print("Summary exists:", bool(email.get("ai_summary")))
-        print(
-            "Summary status:",
-            email.get("ai_summary_status", "Not available")
-        )
+
+        print("\nSubject:", email.get("subject", "No subject"))
+
+        print("AI Summary:", email.get("ai_summary", "Not summarized"))
+        print("Summary Status:", email.get("ai_summary_status", "Not available"))
+
+        print("AI Category:", email.get("ai_category", "Not classified"))
+        print("Classification Status:", email.get("ai_category_status", "Not available"))
+
+        print("AI Priority:", email.get("ai_priority", "Not detected"))
+        print("Priority Status:", email.get("ai_priority_status", "Not available"))
+
         print("-----------------------------------")
 
 except Exception as error:
+
     print("\nGmail Sync Failed!")
     print("Error:", error)

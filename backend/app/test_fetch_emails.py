@@ -13,6 +13,8 @@ try:
         print("Subject:", email["subject"])
         print("Received:", email["received_at"])
         print("Snippet:", email["snippet"])
+        print("Body length:", len(email.get("body", "")))
+        print("Body preview:", email.get("body", "")[:500])
         print("----------------------------------------")
 
     print("\nTotal emails fetched:", len(emails))
