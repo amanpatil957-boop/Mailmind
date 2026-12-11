@@ -10,3 +10,6 @@ __pycache__/
 
 # IDE
 .vscode/
+
+backend/credentials.json
+backend/token.json
