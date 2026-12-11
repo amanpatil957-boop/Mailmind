@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailMind | AI Email Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2 class="logo">MailMind<span>.</span></h2>
+
+            <nav>
+                <a href="#" class="active">📥 All Emails</a>
+                <a href="#">⭐ Important</a>
+                <a href="#">🔥 High Priority</a>
+                <a href="#">📊 Analytics</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>AI-Powered Email Assistant</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Inbox Overview</h1>
+                    <p>Welcome back! Here's your email summary.</p>
+                </div>
+
+                <button id="syncButton">↻ Sync Emails</button>
+            </header>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <p>Total Emails</p>
+                    <h2 id="totalEmails">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Important Emails</p>
+                    <h2 id="importantEmails">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>High Priority</p>
+                    <h2 id="highPriority">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Normal Emails</p>
+                    <h2 id="normalEmails">0</h2>
+                </div>
+            </section>
+
+            <section class="email-section">
+
+                <div class="section-heading">
+                    <h2>Your Emails</h2>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search emails..."
+                    >
+                </div>
+
+                <div id="emailList">
+                    <p>Loading emails...</p>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
